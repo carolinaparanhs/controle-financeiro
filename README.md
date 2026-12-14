@@ -1,136 +1,61 @@
 # Controle Financeiro
 
-Projeto acadêmico simples para registrar despesas e proventos mensais.
+## Sobre o projeto
 
-## Tecnologias
+Este projeto foi desenvolvido para a disciplina de programação e tem como objetivo criar um sistema simples para controlar despesas e proventos mensais.
+
+O usuário pode criar uma conta, fazer login e cadastrar seus ganhos e gastos.
+
+## Tecnologias utilizadas
+
 - Node.js
 - Express
-- HTML, CSS e JavaScript
-- JWT para login
-- bcryptjs para hash das senhas
-- Arrays para armazenar os dados em memória
+- HTML
+- CSS
+- JavaScript
+- JWT
+- bcryptjs
 
-## 1. Requisitos
-Instale o Node.js. Para conferir se está instalado, abra o terminal e execute:
+## Funcionalidades
 
-```bash
-node -v
-npm -v
-```
+- Cadastro de usuários.
+- Login com email e senha.
+- Cadastro de despesas e proventos.
+- Listagem dos lançamentos.
+- Edição e exclusão de lançamentos.
+- Filtro por mês.
+- Resumo mensal com proventos, despesas e saldo.
+- Cada usuário pode visualizar somente seus próprios lançamentos.
 
-## 2. Instalar o projeto
-Abra o terminal dentro da pasta `controle-financeiro` e execute:
+## Como executar o projeto
+
+1. Baixe ou clone o projeto.
+2. Abra a pasta no VS Code.
+3. Abra o terminal.
+4. Execute o comando:
 
 ```bash
 npm install
 ```
 
-## 3. Iniciar o servidor
+5. Depois, inicie o servidor:
 
 ```bash
 npm start
 ```
 
-Acesse no navegador: http://localhost:3000
+6. Abra o navegador e acesse:
 
-O backend e o frontend são executados pelo mesmo servidor Express.
+http://localhost:3000
 
-## 4. Como testar
-1. Abra o sistema e crie uma conta.
-2. Entre com o email e a senha cadastrados.
-3. Cadastre proventos e despesas.
-4. Altere o mês para filtrar os lançamentos.
-5. Use os botões Editar e Excluir.
+## Testes
 
-## 5. Testes no Postman
+Os testes da API foram realizados pelo Postman, verificando o cadastro, login, criação, listagem, edição e exclusão dos lançamentos.
 
-Base URL: `http://localhost:3000`
+Também foi realizado um teste com dois usuários diferentes para verificar se cada um consegue acessar somente seus próprios dados.
 
-### Cadastro
-- Método: POST
-- URL: `/usuarios`
-- Body > raw > JSON:
+## Observação
 
-```json
-{
-  "nome": "Ana",
-  "email": "ana@email.com",
-  "senha": "123456"
-}
-```
+Os dados são armazenados em arrays no próprio código. Por isso, quando o servidor é reiniciado, os dados cadastrados são apagados.
 
-Cadastre também um segundo usuário, por exemplo Bruno, com outro email.
-
-### Login
-- Método: POST
-- URL: `/login`
-- Body:
-
-```json
-{
-  "email": "ana@email.com",
-  "senha": "123456"
-}
-```
-
-Copie o token que aparece na resposta.
-
-### Configurar autenticação
-Nas rotas protegidas, abra a aba Authorization, escolha Bearer Token e cole o token.
-
-### Cadastrar lançamento
-- POST `/lancamentos`
-- Body:
-
-```json
-{
-  "descricao": "Salário",
-  "tipo": "provento",
-  "valor": 2500,
-  "categoria": "Trabalho",
-  "data": "2026-12-05"
-}
-```
-
-Cadastre também uma despesa:
-
-```json
-{
-  "descricao": "Alimentação",
-  "tipo": "despesa",
-  "valor": 350,
-  "categoria": "Comida",
-  "data": "2026-12-10"
-}
-```
-
-### Listar e filtrar
-- GET `/lancamentos`
-- GET `/lancamentos?mes=2026-12`
-
-### Resumo mensal
-- GET `/resumo?mes=2026-12`
-
-### Editar
-- PUT `/lancamentos/1`
-- Envie no Body todos os campos do lançamento, com os valores atualizados.
-
-### Excluir
-- DELETE `/lancamentos/1`
-
-### Testar a segurança entre usuários
-1. Faça login como Ana e cadastre um lançamento.
-2. Guarde o ID desse lançamento.
-3. Faça login como Bruno e copie o token de Bruno.
-4. Tente consultar, editar ou excluir o ID criado por Ana usando o token de Bruno.
-5. O sistema deverá responder `404 Lançamento não encontrado`.
-
-Isso acontece porque as rotas procuram o lançamento pelo ID e também pelo ID do usuário autenticado.
-
-## 6. Observações
-- As senhas são armazenadas usando hash com bcryptjs.
-- O token JWT expira em uma hora.
-- O ID do proprietário é definido pelo backend, nunca pelo formulário.
-- Cada usuário só acessa seus próprios lançamentos.
-- Os dados ficam em arrays e são perdidos quando o servidor é reiniciado.
-- A chave JWT está escrita diretamente no código apenas para simplificar o exercício. Em um projeto real, use uma variável de ambiente.
+Projeto desenvolvido para fins acadêmicos.
