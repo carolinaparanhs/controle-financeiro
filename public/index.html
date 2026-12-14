@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle Financeiro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Controle Financeiro</h1>
+    <p class="subtitulo">Organize suas despesas e seus proventos.</p>
+
+    <section id="areaAcesso" class="painel">
+      <div class="abas">
+        <button id="abaLogin" class="ativa" type="button">Entrar</button>
+        <button id="abaCadastro" type="button">Criar conta</button>
+      </div>
+
+      <form id="formLogin">
+        <h2>Login</h2>
+        <label>Email</label>
+        <input type="email" id="loginEmail" required>
+        <label>Senha</label>
+        <input type="password" id="loginSenha" required>
+        <button type="submit">Entrar</button>
+      </form>
+
+      <form id="formCadastro" class="escondido">
+        <h2>Cadastro</h2>
+        <label>Nome</label>
+        <input type="text" id="cadNome" required>
+        <label>Email</label>
+        <input type="email" id="cadEmail" required>
+        <label>Senha</label>
+        <input type="password" id="cadSenha" required minlength="4">
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
+
+    <section id="areaSistema" class="escondido">
+      <div class="topo">
+        <h2>Olá, <span id="nomeUsuario"></span>!</h2>
+        <button id="btnSair" class="secundario" type="button">Sair</button>
+      </div>
+
+      <section class="resumos">
+        <div class="cartao entrada"><span>Proventos</span><strong id="totalProventos">R$ 0,00</strong></div>
+        <div class="cartao saida"><span>Despesas</span><strong id="totalDespesas">R$ 0,00</strong></div>
+        <div class="cartao"><span>Saldo</span><strong id="saldo">R$ 0,00</strong></div>
+      </section>
+
+      <section class="painel">
+        <h2 id="tituloFormulario">Novo lançamento</h2>
+        <form id="formLancamento">
+          <label>Descrição</label>
+          <input type="text" id="descricao" required>
+          <div class="duas-colunas">
+            <div>
+              <label>Tipo</label>
+              <select id="tipo" required>
+                <option value="despesa">Despesa</option>
+                <option value="provento">Provento</option>
+              </select>
+            </div>
+            <div>
+              <label>Valor (R$)</label>
+              <input type="number" id="valor" min="0.01" step="0.01" required>
+            </div>
+          </div>
+          <div class="duas-colunas">
+            <div>
+              <label>Categoria</label>
+              <input type="text" id="categoria" placeholder="Ex.: Alimentação" required>
+            </div>
+            <div>
+              <label>Data</label>
+              <input type="date" id="data" required>
+            </div>
+          </div>
+          <button type="submit" id="btnSalvar">Adicionar lançamento</button>
+          <button type="button" id="btnCancelarEdicao" class="secundario escondido">Cancelar edição</button>
+        </form>
+      </section>
+
+      <section class="painel">
+        <div class="topo">
+          <h2>Meus lançamentos</h2>
+          <input type="month" id="filtroMes">
+        </div>
+        <div id="listaLancamentos"></div>
+      </section>
+    </section>
+
+    <p id="mensagem" role="status"></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
